@@ -1,7 +1,11 @@
+import styles from './HtmlParser.module.css'
+
 
 export default function HtmlParser({string})
 {   //this will expand just getting the rounting working
-    const replacement_data = {'#': 'h1','##': 'h2', '###': 'h3', '####': 'h4', '#####': 'h5', '######': 'h6'}
+    const replacement_data = {'#': 'h1','##': 'h2', '###': 'h3', '####': 'h4', '#####': 'h5', '######': 'h6',
+                              '*': 'em', '**': 'b', '***': 'b-em', '//': 'b-l',
+    }
 
     let returnString = string
     let syntax = ''
@@ -22,10 +26,12 @@ export default function HtmlParser({string})
 
         else {break}
     }
-    console.log(syntax)
 
     let Tag = replacement_data[syntax] || 'p'
-    returnString = returnString.replace(syntax, '')
+    if (Object.hasOwn(replacement_data, syntax))
+        {
+        returnString = returnString.replace(syntax, '')
+        }
 
     return (
     <>

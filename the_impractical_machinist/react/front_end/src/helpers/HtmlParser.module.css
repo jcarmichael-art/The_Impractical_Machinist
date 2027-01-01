@@ -1,0 +1,17 @@
+em {
+    font-style: italic;
+}
+
+b {
+    font-weight: bold;
+}
+
+b-em {
+    font-weight: bold;
+    font-style: italic;
+}
+b-l {
+    padding: 1rem;
+    border-top: solid 1px var(--accent-color);
+}
+
