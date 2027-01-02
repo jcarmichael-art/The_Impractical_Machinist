@@ -8,6 +8,10 @@
   --accent-color: #3F6B5B;
 
   --sidebar-width: 220px;
+  --header-height: 69px;
+  top: calc(var(--header-height) + 1rem);
+  max-height: calc(100vh - var(--header-height) - 2rem);
+  
 
   font-family: 'Ubuntu Mono', monospace;
 }
@@ -16,4 +20,7 @@ body {
   margin: 0;
   background: var(--bg-color);
   color: var(--text-color);
+}
+html {
+  scroll-padding-top: calc(var(--header-height, 69px) + 1rem);
 }

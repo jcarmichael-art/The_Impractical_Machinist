@@ -154,3 +154,49 @@
     flex: none;
   }
 }
+
+.toc {
+  position: sticky;
+  top: calc(var(--header-height, 69px) + 1rem);
+  max-height: calc(100vh - var(--header-height, 69px) - 2rem);
+  overflow-y: auto;
+  /* keep your other lines as they are */
+}
+
+/* lets every link stack in one list */
+.toc div {
+  display: contents;
+}
+
+.toc a {
+  display: block;
+  text-decoration: none;
+}
+
+.toc button {
+  counter-increment: entry;
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.5rem;
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toc button::before {
+  content: counter(entry, decimal-leading-zero);
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.toc button:hover,
+.toc button:focus-visible {
+  background: var(--hover-color);
+  border-left-color: var(--accent-color);
+}

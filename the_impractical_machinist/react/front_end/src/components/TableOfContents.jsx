@@ -42,6 +42,10 @@ export default function TableOfContents({post}){
 
 
 
-    return <div>{post_data}</div>
+    return (
+            <div>
+        <nav className={styles.toc}>{post_data}</nav>
+    </div>
+    )
     
 }

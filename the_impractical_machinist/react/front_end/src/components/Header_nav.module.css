@@ -26,3 +26,26 @@
   font-size: 1.75rem;
   color: var(--text-color);
 }
+.Header_nav button {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  box-sizing: border-box;
+  width: var(--sidebar-width);
+  height: var(--header-height);
+  background: var(--bg-color);
+  border-bottom: 1px solid var(--line-color);
+}
+
+.Header_nav button:hover {
+  background: var(--hover-color);
+}
+
+.Header_nav h1 {
+  grid-column: 2;  /* stays on the right now that Home is lifted out */
+}
+
+.Header_nav {
+  min-height: var(--header-height);
+}

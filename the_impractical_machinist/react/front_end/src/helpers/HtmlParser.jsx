@@ -1,5 +1,7 @@
 import styles from './HtmlParser.module.css'
 
+import GetSyntax from './GetSyntax'
+
 
 export default function HtmlParser({object})
 {   //this will expand just getting the rounting working
@@ -57,6 +59,7 @@ export default function HtmlParser({object})
             <img className={styles.image} src={object.content}></img>
         )
     }
+
 
 
 
