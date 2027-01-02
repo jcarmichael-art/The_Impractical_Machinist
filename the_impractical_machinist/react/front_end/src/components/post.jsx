@@ -1,12 +1,15 @@
 import { useState } from "react"
 import React from "react";
 import HtmlParser from "../helpers/HtmlParser";
+import TableOfContents from "./TableOfContents";
 
 import styles from './post.module.css'
 
 
 export default function Post({onAction, post}) {
     const post_data = []
+    const nav_data = []
+    
 
     for (const key of Object.keys(post)) 
     {
@@ -14,7 +17,7 @@ export default function Post({onAction, post}) {
         {
             post_data.push(
             //headers will always be alone
-            <div className={styles.header} key={key}>
+            <div id={`${post[key]}`} className={styles.header} key={key}>
                 <h1>|{post[key]}|</h1>
                 <div className={styles.meta}>
                     <h5>Date Published: {post.date}</h5>
@@ -27,12 +30,12 @@ export default function Post({onAction, post}) {
         {
             post_data.push
             (
-                <div className={styles.row} key={post[key]}>
+                <div className={styles.row} key={key}>
 
-                {post[key].map((items) => 
+                {post[key].map((items, index) => 
                 {
-                    return (<div className={styles.column} key={items}>
-                    {items.map((item) => <React.Fragment key={item}><HtmlParser string={item}/></React.Fragment>)}    
+                    return (<div className={styles.column} key={index}>
+                    {items.map((item, index) => <React.Fragment key={index}><HtmlParser object={item}/></React.Fragment>)}   
                     </div>)
                 })}
                 <br/>
@@ -43,5 +46,8 @@ export default function Post({onAction, post}) {
         }
     }
 
-    return <div className={styles.post} >{post_data}</div>;
+    return( <div className={styles.post}> 
+            <TableOfContents post={post}/> 
+            {post_data}
+            </div>);
 }
