@@ -8,14 +8,13 @@
   --accent-color: #3F6B5B;
 
   --sidebar-width: 220px;
-  --header-height: 69px;
-  top: calc(var(--header-height) + 1rem);
-  max-height: calc(100vh - var(--header-height) - 2rem);
-  
+  --header-height: 68px;
+  padding-top: var(--header-height, 69px);
+
 
   font-family: 'Ubuntu Mono', monospace;
-}
 
+}
 body {
   margin: 0;
   background: var(--bg-color);
@@ -24,3 +23,9 @@ body {
 html {
   scroll-padding-top: calc(var(--header-height, 69px) + 1rem);
 }
+
+  @media (max-width: 600px) {
+    html {
+  scroll-padding-top: calc(var(--header-height, 69px) + 4rem);
+}
+  }

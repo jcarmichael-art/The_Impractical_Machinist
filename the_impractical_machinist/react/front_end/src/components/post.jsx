@@ -46,8 +46,10 @@ export default function Post({onAction, post}) {
         }
     }
 
-    return( <div className={styles.post}> 
-            <TableOfContents post={post}/> 
-            {post_data}
-            </div>);
+    return (
+        <div className={styles.post}>
+            <TableOfContents post={post}/>
+            <div className={styles.content}>{post_data}</div>
+        </div>
+    );
 }

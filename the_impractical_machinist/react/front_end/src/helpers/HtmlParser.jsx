@@ -1,6 +1,7 @@
 import styles from './HtmlParser.module.css'
 
 import GetSyntax from './GetSyntax'
+import CullSyntax from './CullSyntax'
 
 
 export default function HtmlParser({object})
@@ -9,39 +10,15 @@ export default function HtmlParser({object})
                               '*': 'em', '**': 'b', '***': 'b-em', '//': 'b-l',
     }
 
-    let returnString = object.content
-    let syntax = ''
-
-    for (let i = 0; i < returnString.length; i++)
-    {   
-        //add the first letter into the syntax no matter what
-        if (syntax.length === 0)
-        {
-            syntax += returnString[i]
-        }
-        //compare if it matches the first one.
-        //the intention is to capture only the data I need to determine what html the string should be
-        else if (returnString[i] === syntax[0])
-        {
-            syntax += returnString[i]
-        }
-
-        else {break}
-    }
-
-    let Tag = replacement_data[syntax] || 'p'
-    if (Object.hasOwn(replacement_data, syntax))
-        {
-        returnString = returnString.replace(syntax, '')
-        }
-
+    let Tag = GetSyntax(object)
+    let cleaned_string = CullSyntax(object)
 
     // parent box, used for section headers
     if (object.type === 'section-box')
     {
         
         return (
-        <div className={styles['section-box']} style={{background: object.color}} id={`${object.content}`}> <Tag> {returnString} </Tag></div>
+        <div className={styles['section-box']} style={{background: object.color}} id={`${object.content}`}> <Tag> {cleaned_string} </Tag></div>
         )
     }
 
@@ -49,7 +26,7 @@ export default function HtmlParser({object})
     else if (object.type === 'child-section-box')
     {
         return (
-        <div className={styles['child-section-box']} style={{background: object.color}}> <Tag> {returnString} </Tag></div>
+        <div className={styles['child-section-box']} style={{background: object.color}}> <Tag> {cleaned_string} </Tag></div>
         )   
     }
 
@@ -61,11 +38,9 @@ export default function HtmlParser({object})
     }
 
 
-
-
     return (
     <>
-    <Tag> {returnString} </Tag>    
+    <Tag> {object.content} </Tag>    
     </>
     ) 
 

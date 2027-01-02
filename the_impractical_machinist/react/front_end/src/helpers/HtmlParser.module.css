@@ -12,7 +12,6 @@ b-em {
 }
 b-l {
     padding: 1rem;
-    border-top: solid 1px var(--accent-color);
 }
 .section-box {
   box-sizing: border-box;
@@ -22,6 +21,11 @@ b-l {
   padding: 1rem 1.25rem;
   margin: 0.5rem 0;
 }
+.section-box > * {
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line-color);
+}
+
 .section-box {
   margin-bottom: 0;
 }
@@ -42,4 +46,17 @@ b-l {
   align-self: flex-start;  /* stops the row from stretching it */
   min-width: 0;
   border-radius: 6px;
+}
+/* an image sharing a row with a child box lines up like one */
+[class*='column']:has(> [class*='child-section-box']) > img {
+  box-sizing: border-box;
+  margin:-1rem 1rem;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  [class*='column']:has(> [class*='child-section-box']) > img {
+    margin-left: 0.5rem;
+    margin-right: 0.5rem;
+  }
 }

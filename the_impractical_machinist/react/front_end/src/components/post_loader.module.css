@@ -1,0 +1,53 @@
+.container {
+  box-sizing: border-box;
+  width: calc(100% - clamp(2rem, 8vw, 10rem));
+  max-width: 900px;
+  margin: 2rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ---------- post cards ---------- */
+.container > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--line-color);
+  border-left: 5px solid var(--accent-color);
+  border-radius: 4px;
+}
+
+.container > div:hover {
+  background: var(--hover-color);
+}
+
+.container h3 {
+  flex: 1 1 250px;
+  margin: 0;
+  color: var(--accent-color);
+}
+
+/* ---------- buttons ---------- */
+.container button {
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: var(--accent-color);
+  border: 1px solid var(--accent-color);
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.container button:hover,
+.container button:focus-visible {
+  background: var(--accent-color);
+  color: var(--bg-color);
+}
+
+.container button p {
+  margin: 0;
+}

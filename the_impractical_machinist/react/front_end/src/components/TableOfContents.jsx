@@ -1,9 +1,10 @@
 
 import styles from './TableOfContents.module.css'
+import CullSyntax from '../helpers/CullSyntax';
 
 
 export default function TableOfContents({post}){
-    let post_data = []
+    const post_data = []
 
         for (const key of Object.keys(post)) 
         {
@@ -27,7 +28,9 @@ export default function TableOfContents({post}){
                         {items.map((item, index) => 
                         {
                             if (item.type === 'section-box'){
-                            return(<a href={`#${item.content}`}><button>{item.content}</button></a>)
+                                const cleaned_string = CullSyntax(item) 
+
+                            return(<a key={index} href={`#${item.content}`}><button>{cleaned_string}</button></a>)
                             }
                         })}   
                         </div>)
@@ -43,8 +46,8 @@ export default function TableOfContents({post}){
 
 
     return (
-            <div>
-        <nav className={styles.toc}>{post_data}</nav>
+            <div className={styles.toc}>
+        {post_data}
     </div>
     )
     

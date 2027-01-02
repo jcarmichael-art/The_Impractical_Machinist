@@ -1,0 +1,237 @@
+.post {
+  --pad: clamp(1rem, 3vw, 2.5rem);
+  --box-width: min(100% - clamp(2rem, 6vw, 6rem), 1000px);
+
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+}
+
+/* table of contents: left column, under Home */
+.post > :first-child {
+  box-sizing: border-box;
+  grid-column: 1;
+  grid-row: 1 / 4;
+  padding: 1.5rem 1rem;
+  border-right: 1px solid var(--line-color);
+}
+
+/* the border around the post */
+.post::after {
+  content: '';
+  grid-column: 2;
+  grid-row: 1 / 4;
+  justify-self: center;
+  width: var(--box-width);
+  box-sizing: border-box;
+  margin: 1.5rem 0;
+  border: 1px solid var(--line-color);
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+/* post content: right column, inside the border */
+.post > .header,
+.post > .row,
+.post > .footer {
+  box-sizing: border-box;
+  grid-column: 2;
+  justify-self: center;
+  width: var(--box-width);
+  padding-left: var(--pad);
+  padding-right: var(--pad);
+}
+
+.post > .header {
+  grid-row: 1;
+  margin-top: 1.5rem;
+  padding-top: var(--pad);
+}
+
+.post > .row { grid-row: 2; }
+.post > .footer { grid-row: 3; }
+
+.post > :last-child {
+  margin-bottom: 1.5rem;
+  padding-bottom: var(--pad);
+}
+
+.header {
+  margin-bottom: 1.5rem;
+  color: var(--accent-color);
+}
+
+.header h1 {
+  margin: 0 0 0.75rem;
+}
+
+.meta {
+  display: inline-grid;
+}
+
+.meta h5 {
+  margin: 0;
+  margin-left: 1rem;
+  padding: 0.35rem 0;
+  border-top: 1px solid var(--accent-color);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.meta h5:last-child {
+  border-bottom: 1px solid var(--accent-color);
+}
+
+/* holds all the rows and stacks them */
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* one row of content */
+.column {
+  display: flex;
+  gap: 1rem;
+}
+
+/* each item in a row gets an equal share */
+.column > * {
+  flex: 1 1 0;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: break-word;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.row br {
+  display: none;
+}
+
+.footer {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line-color);
+}
+
+.footer h1 {
+  margin: 1rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .post {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .post > :first-child {
+    grid-row: 1;
+    border-right: none;
+  }
+
+  .post > .header,
+  .post > .row,
+  .post > .footer {
+    grid-column: 1;
+  }
+
+  .post > .header { grid-row: 2; }
+  .post > .row { grid-row: 3; }
+  .post > .footer { grid-row: 4; }
+
+  .post::after {
+    grid-column: 1;
+    grid-row: 2 / 5;
+  }
+
+  .column {
+    flex-direction: column;
+  }
+
+  .column > * {
+    flex: none;
+  }
+}
+
+.toc {
+  counter-reset: entry;
+  position: sticky;
+  top: calc(var(--header-height, 69px) + 1rem);
+  max-height: calc(100vh - var(--header-height, 69px) - 2rem);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+/* lets every link stack in one list */
+.toc div {
+  display: contents;
+}
+
+.toc a {
+  display: block;
+  text-decoration: none;
+}
+
+.toc button {
+  counter-increment: entry;
+  display: flex;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.5rem;
+  background: transparent;
+  border: none;
+  border-left: 3px solid transparent;
+  color: var(--text-color);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toc button::before {
+  content: counter(entry);
+  color: var(--accent-color);
+  font-weight: 700;
+}
+
+.toc button:hover,
+.toc button:focus-visible {
+  background: var(--hover-color);
+  border-left-color: var(--accent-color);
+}
+
+@media (max-width: 600px) {
+  .toc {
+    position: static;
+    flex-direction: row;
+    max-height: none;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;  /* hides the scrollbar, still swipes */
+  }
+
+  .toc::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toc a,
+  .toc button {
+    flex: 0 0 auto;
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .toc button {
+    border-left: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .toc button:hover,
+  .toc button:focus-visible {
+    border-bottom-color: var(--accent-color);
+  }
+}

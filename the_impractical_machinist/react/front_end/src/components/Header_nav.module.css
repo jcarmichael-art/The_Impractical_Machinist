@@ -1,7 +1,14 @@
 .Header_nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  box-sizing: border-box;
   display: grid;
-  grid-template-columns: var(--sidebar-width) 1fr;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
   width: 100%;
+  height: var(--header-height, 69px);
+  background: var(--bg-color);
   border-bottom: 1px solid var(--line-color);
 }
 
@@ -20,32 +27,19 @@
 }
 
 .Header_nav h1 {
+  align-self: center;
   margin: 0;
-  padding: 1.25rem;
+  padding: 0 1rem;
   text-align: center;
   font-size: 1.75rem;
-  color: var(--text-color);
-}
-.Header_nav button {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  box-sizing: border-box;
-  width: var(--sidebar-width);
-  height: var(--header-height);
-  background: var(--bg-color);
-  border-bottom: 1px solid var(--line-color);
 }
 
-.Header_nav button:hover {
-  background: var(--hover-color);
-}
+@media (max-width: 600px) {
+  .Header_nav {
+    grid-template-columns: 90px minmax(0, 1fr);
+  }
 
-.Header_nav h1 {
-  grid-column: 2;  /* stays on the right now that Home is lifted out */
-}
-
-.Header_nav {
-  min-height: var(--header-height);
+  .Header_nav h1 {
+    font-size: 1.1rem;
+  }
 }

@@ -1,6 +1,6 @@
 
 
-export default function GetSyntax({object}){
+export default function GetSyntax(object){
      const replacement_data = {'#': 'h1','##': 'h2', '###': 'h3', '####': 'h4', '#####': 'h5', '######': 'h6',
                               '*': 'em', '**': 'b', '***': 'b-em', '//': 'b-l',}
 
@@ -23,11 +23,6 @@ export default function GetSyntax({object}){
 
         else {break}
     }
-
-    if (Object.hasOwn(replacement_data, syntax))
-        {
-        returnString = returnString.replace(syntax, '')
-        return syntax
-        }
-
+    let Tag = replacement_data[syntax] || 'p'
+    return Tag
 }

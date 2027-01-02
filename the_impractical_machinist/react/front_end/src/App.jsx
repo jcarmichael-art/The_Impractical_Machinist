@@ -1,10 +1,6 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import Header_nav from './components/Header_nav'
 import Page_content from './components/page_content'
-import Footer from './components/Footer'
+
 
 import './App.css'
 
@@ -17,7 +13,7 @@ function App() {
       <Page_content/>
     </div>
     <div>
-      <Footer/>
+      <h1>This is a personal blog created by Jacob Carmichael</h1>
     </div>
     </>
   )

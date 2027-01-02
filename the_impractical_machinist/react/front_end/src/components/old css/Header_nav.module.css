@@ -1,0 +1,43 @@
+.Header_nav {
+  position: fixed;
+  top: 0;
+  z-index: 10;
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  width: 100%;
+  height: var(--header-height, 69px);
+  background: var(--bg-color);
+  border-bottom: 1px solid var(--line-color);
+}
+
+.Header_nav button {
+  border: none;
+  border-right: 1px solid var(--line-color);
+  background: transparent;
+  color: var(--text-color);
+  font: inherit;
+  cursor: pointer;
+}
+
+.Header_nav button:hover,
+.Header_nav button:focus-visible {
+  background: var(--hover-color);
+}
+
+.Header_nav h1 {
+  align-self: center;
+  margin: 0;
+  padding: 0 1rem;
+  text-align: center;
+  font-size: 1.75rem;
+}
+
+@media (max-width: 600px) {
+  .Header_nav {
+    grid-template-columns: 90px minmax(0, 1fr);
+  }
+
+  .Header_nav h1 {
+    font-size: 1.1rem;
+  }
+}
